@@ -14,7 +14,7 @@ export default function Portfolio() {
   const filteredProjects = useMemo(() => category === "All" ? projects : projects.filter(p => p.category === category), [category]);
   return <main className={dark ? "site dark" : "site light"}>
     <header className="topbar">
-      <a className="brand" href="#home"><span className="brand-mark">IG</span><span>Ifechid ere<span className="muted">.dev</span></span></a>
+      <a className="brand" href="#home"><span className="brand-mark">IG</span><span>Ifechidere<span className="muted">.dev</span></span></a>
       <nav className={menuOpen ? "nav nav-open" : "nav"} aria-label="Main navigation">
         <a href="#about" onClick={() => setMenuOpen(false)}>About</a><a href="#projects" onClick={() => setMenuOpen(false)}>Projects</a><a href="#skills" onClick={() => setMenuOpen(false)}>Skills</a><a href="#contact" onClick={() => setMenuOpen(false)}>Contact</a>
       </nav>
@@ -23,7 +23,7 @@ export default function Portfolio() {
     <section className="hero wrap" id="home">
       <div className="hero-copy"><span className="pill"><i/> BUILDING USEFUL DIGITAL PRODUCTS</span><p className="eyebrow">SOFTWARE · AI · DIGITAL PRODUCTS</p>
         <h1>I turn ambitious ideas into <span className="gradient">working technology.</span></h1>
-        <p className="lead">I’m <strong>Ifechid ere Godson</strong>, a developer and builder exploring web applications, AI-powered tools, online education, and digital media.</p>
+        <p className="lead">I’m <strong>Ifechidere Godson</strong>, a developer and builder exploring web applications, AI-powered tools, online education, and digital media.</p>
         <div className="hero-actions"><a className="button" href="#projects">Explore my work <ArrowUpRight size={17}/></a><a className="button ghost" href="#contact"><Mail size={17}/> Contact me</a></div>
         <div className="proof"><Code2 size={20}/><span><b>Build · Learn · Improve</b><small>Focused on practical, evolving projects</small></span></div>
       </div>
@@ -38,6 +38,6 @@ export default function Portfolio() {
     </div></section>
     <section className="section wrap two-col" id="skills"><div><p className="eyebrow">03 / WHAT I WORK ON</p><h2>Ideas meet <span className="gradient">execution.</span></h2><p className="body">A growing toolkit and a practical mindset.</p></div><div className="skills"><article><Code2/><div><h3>Web development</h3><p>Responsive interfaces, full-stack applications, APIs, and deployment workflows.</p><small>Next.js · React · TypeScript</small></div></article><article><BrainCircuit/><div><h3>AI & experimentation</h3><p>Exploring model integration, machine-learning workflows, and responsible AI design.</p><small>Python · AI APIs · Evaluation</small></div></article><article><GraduationCap/><div><h3>Education technology</h3><p>Learning tools, exam practice experiences, and systems that make knowledge accessible.</p><small>Learning platforms · Offline-first</small></div></article><article><Radio/><div><h3>Digital media</h3><p>Exploring online media experiences and the technology behind content delivery.</p><small>Streaming · Web platforms</small></div></article></div></section>
     <section className="contact" id="contact"><div className="wrap"><p className="eyebrow">04 / GET IN TOUCH</p><h2>Have a good idea?<br/><span className="gradient">Let’s build it.</span></h2><p className="body">Open to conversations about software, AI, collaborations, and interesting problems.</p><a className="button" href="mailto:hello@example.com?subject=Portfolio%20enquiry"><Mail size={17}/> Email me <ArrowUpRight size={17}/></a><p className="fine-print">Before publishing, replace hello@example.com with your real email address.</p></div></section>
-    <footer className="footer wrap"><a className="brand" href="#home"><span className="brand-mark">IG</span><span>Ifechid ere<span className="muted">.dev</span></span></a><span>Designed to evolve · © {new Date().getFullYear()} Ifechid ere Godson</span><a href="https://github.com/ifechideregodson" target="_blank" rel="noreferrer"><Github size={16}/> GitHub <ArrowUpRight size={14}/></a></footer>
+    <footer className="footer wrap"><a className="brand" href="#home"><span className="brand-mark">IG</span><span>Ifechidere<span className="muted">.dev</span></span></a><span>Designed to evolve · © {new Date().getFullYear()} Ifechidere Godson</span><a href="https://github.com/ifechideregodson" target="_blank" rel="noreferrer"><Github size={16}/> GitHub <ArrowUpRight size={14}/></a></footer>
   </main>;
 }
