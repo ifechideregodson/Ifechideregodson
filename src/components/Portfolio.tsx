@@ -2,7 +2,7 @@
 
 import { useEffect, useMemo, useState } from "react";
 import { ArrowDown, ArrowUpRight, Github, Mail, Menu, Moon, Sun, X, Code2, BrainCircuit, GraduationCap, Radio, Sparkles } from "lucide-react";
-import { projects as initialProjects } from "@/data/projects";
+import { projects as initialProjects } from "@/data/projects";\nimport ContactForm from "@/components/ContactForm";
 
 const categories = ["All", "Web Development", "AI & Health", "Education", "Media"] as const;
 type Category = typeof categories[number];
@@ -37,7 +37,7 @@ export default function Portfolio() {
       <p className="fine-print">Project descriptions reflect work in progress and areas of exploration. Check each repository for current implementation status.</p>
     </div></section>
     <section className="section wrap two-col" id="skills"><div><p className="eyebrow">03 / WHAT I WORK ON</p><h2>Ideas meet <span className="gradient">execution.</span></h2><p className="body">A growing toolkit and a practical mindset.</p></div><div className="skills"><article><Code2/><div><h3>Web development</h3><p>Responsive interfaces, full-stack applications, APIs, and deployment workflows.</p><small>Next.js · React · TypeScript</small></div></article><article><BrainCircuit/><div><h3>AI & experimentation</h3><p>Exploring model integration, machine-learning workflows, and responsible AI design.</p><small>Python · AI APIs · Evaluation</small></div></article><article><GraduationCap/><div><h3>Education technology</h3><p>Learning tools, exam practice experiences, and systems that make knowledge accessible.</p><small>Learning platforms · Offline-first</small></div></article><article><Radio/><div><h3>Digital media</h3><p>Exploring online media experiences and the technology behind content delivery.</p><small>Streaming · Web platforms</small></div></article></div></section>
-    <section className="contact" id="contact"><div className="wrap"><p className="eyebrow">04 / GET IN TOUCH</p><h2>Have a good idea?<br/><span className="gradient">Let’s build it.</span></h2><p className="body">Open to conversations about software, AI, collaborations, and interesting problems.</p><a className="button" href="mailto:hello@example.com?subject=Portfolio%20enquiry"><Mail size={17}/> Email me <ArrowUpRight size={17}/></a><p className="fine-print">Before publishing, replace hello@example.com with your real email address.</p></div></section>
+    <section className="contact" id="contact"><div className="wrap"><p className="eyebrow">04 / GET IN TOUCH</p><h2>Have a good idea?<br/><span className="gradient">Let’s build it.</span></h2><p className="body">Open to conversations about software, AI, collaborations, and interesting problems.</p><ContactForm/></div></section>
     <footer className="footer wrap"><a className="brand" href="#home"><span className="brand-mark">IG</span><span>Ifechidere<span className="muted">.dev</span></span></a><span>Designed to evolve · © {new Date().getFullYear()} Ifechidere Godson</span><a href="https://github.com/ifechideregodson" target="_blank" rel="noreferrer"><Github size={16}/> GitHub <ArrowUpRight size={14}/></a></footer>
   </main>;
 }
