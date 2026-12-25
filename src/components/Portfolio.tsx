@@ -2,13 +2,16 @@
 
 import { useEffect, useMemo, useState } from "react";
 import { ArrowDown, ArrowUpRight, Github, Mail, Menu, Moon, Sun, X, Code2, BrainCircuit, GraduationCap, Radio, Sparkles } from "lucide-react";
-import { projects as initialProjects } from "@/data/projects";\nimport ContactForm from "@/components/ContactForm";
+import { projects as initialProjects } from "@/data/projects";
+import ContactForm from "@/components/ContactForm";
 
 const categories = ["All", "Web Development", "AI & Health", "Education", "Media"] as const;
 type Category = typeof categories[number];
 
 export default function Portfolio() {
-  const [projects, setProjects] = useState(initialProjects);\n  useEffect(() => { let active = true; fetch("/api/projects").then(r => r.ok ? r.json() : null).then(data => { if (active && Array.isArray(data)) setProjects(data); }).catch(() => {}); return () => { active = false; }; }, []);\n  const [category, setCategory] = useState<Category>("All");
+  const [projects, setProjects] = useState(initialProjects);
+  useEffect(() => { let active = true; fetch("/api/projects").then(r => r.ok ? r.json() : null).then(data => { if (active && Array.isArray(data)) setProjects(data); }).catch(() => {}); return () => { active = false; }; }, []);
+  const [category, setCategory] = useState<Category>("All");
   const [dark, setDark] = useState(true);
   const [menuOpen, setMenuOpen] = useState(false);
   const filteredProjects = useMemo(() => category === "All" ? projects : projects.filter(p => p.category === category), [category]);
