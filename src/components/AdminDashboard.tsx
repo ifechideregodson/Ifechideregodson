@@ -5,7 +5,7 @@ import { useRouter } from "next/navigation";
 type Message={id:number;name:string;email:string;subject:string;message:string;read:boolean;created_at:string};
 type Project={id:number;title:string;slug:string;category:string;description:string;tags:string[];status:string;url:string|null;featured:boolean;published:boolean};
 const empty={title:"",slug:"",category:"Web Development",description:"",tags:"",status:"In progress",url:"",featured:false,published:true};
-function normalizeProjectUrl(value:string){const v=value.trim();if(!v)return "";return /^https?:\\/\\//i.test(v)?v:"https://"+v;}
+function normalizeProjectUrl(value:string){const v=value.trim();if(!v)return "";return v.toLowerCase().startsWith("http://")||v.toLowerCase().startsWith("https://")?v:"https://"+v;}
 export default function AdminDashboard({email,initialProjects,initialMessages,counts}:{email:string;initialProjects:Project[];initialMessages:Message[];counts:{projects:number;posts:number;unread:number}}) {
  const [projects,setProjects]=useState(initialProjects); const [messages,setMessages]=useState(initialMessages); const [form,setForm]=useState<any>(empty); const [editing,setEditing]=useState<number|null>(null); const [message,setMessage]=useState(""); const [busy,setBusy]=useState(false); const router=useRouter();
  async function refresh(){const r=await fetch("/api/admin/projects",{cache:"no-store"});if(r.ok)setProjects(await r.json());const m=await fetch("/api/admin/messages",{cache:"no-store"});if(m.ok)setMessages(await m.json());}
